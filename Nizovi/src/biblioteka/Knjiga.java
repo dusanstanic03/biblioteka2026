@@ -1,6 +1,7 @@
 package biblioteka;
 
 import java.util.List;
+import java.util.Objects;
 
 public class Knjiga {
 	private String naslov;
@@ -23,6 +24,22 @@ public class Knjiga {
 		return autori;
 	}public void setAutori(List<Autor> autori) {
 		this.autori = autori;
+	}
+	@Override
+	public int hashCode() {
+		return Objects.hash(autori, isbn, naslov);
+	}
+	@Override
+	public boolean equals(Object obj) {
+		if (this == obj)
+			return true;
+		if (obj == null)
+			return false;
+		if (getClass() != obj.getClass())
+			return false;
+		Knjiga other = (Knjiga) obj;
+		return Objects.equals(autori, other.autori) && Objects.equals(isbn, other.isbn)
+				&& Objects.equals(naslov, other.naslov);
 	}
 	
 }
